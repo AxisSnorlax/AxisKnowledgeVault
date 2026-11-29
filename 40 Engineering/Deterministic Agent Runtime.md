@@ -340,3 +340,21 @@ Verification Plane → proves what happened and whether it is correct
 
 参见：[[30 Intelligence/GitHub/Daily/2026-11-18|GitHub Trending — 2026-11-18]] · [[Durable Agent Runtime Identity]] · [[Agent Verification and Audit Plane]]
 <!-- trend-watch:2026-11-18-heartbeat-lease-ownership:end -->
+
+<!-- trend-watch:2026-11-29-steering-start-boundary:begin -->
+## 2026-11-29：用户修订与工具启动边界
+
+[Rig v0.47.1](https://github.com/0xPlaygrounds/rig/releases/tag/v0.47.1) 收录的 [#3448](https://github.com/0xPlaygrounds/rig/pull/3448) 为用户 Steer 消息跳过同一回复中未启动、未决且未被插件持有的工具调用，并保留配对结果；启动入口也检查同轮新接收的修订。作者报告测试通过，本轮未独立复跑。
+
+对 [[AxisAgent]] 的增量设计建议：
+
+- 用户修订关联目标回合、批次与调用，区分立即修订和普通排队消息；其他参与者的消息不自动获得相同控制语义。
+- 在准备执行和实际启动边界核对当前指令版本，覆盖“依赖刚解除、用户修订同时到达”的调度竞态。
+- 未执行调用记录 skipped 原因和原调用身份，维持请求／结果配对；不得把跳过记为成功或把记录静默丢弃。
+- 已运行调用保留真实状态与结果；若需要取消，仍遵循 CancelRequested、StoppedConfirmed、OutcomeUnknown 的既有区分。用户修订不自动证明外部副作用已撤销。
+- 插件持有、待批准或其他已决调用按明确的所有权规则处理；不能通过强行解除持有来加速修订。
+
+这是本知识库提出的启动边界合同，不要求所有宿主采用 Rig 相同的交互按键或取消策略。
+
+参见：[[30 Intelligence/GitHub/Daily/2026-11-29|GitHub Trending — 2026-11-29]] · [[Agent Capability Policy Enforcement]] · [[Agent Verification and Audit Plane]]
+<!-- trend-watch:2026-11-29-steering-start-boundary:end -->

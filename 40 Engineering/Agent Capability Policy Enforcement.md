@@ -184,3 +184,20 @@ MXC 只能先作为候选，不直接视为已通过：
 
 参见：[[30 Intelligence/GitHub/Daily/2026-11-14|GitHub Trending — 2026-11-14]] · [[AxisAgent]] · [[Agent Verification and Audit Plane]]
 <!-- trend-watch:2026-11-14-final-egress-coverage:end -->
+
+<!-- trend-watch:2026-11-29-read-only-capability-catalog:begin -->
+## 2026-11-29：只读能力门禁与权限目录一致性
+
+[DBX v0.6.76](https://github.com/t8y2/dbx/releases/tag/v0.6.76) 收录的 [#15625](https://github.com/t8y2/dbx/pull/15625) 新增只读查询入口，并在派发前验证语句。维护者还补齐了权限配置列表中遗漏的工具项。[MCP Tools 规范](https://modelcontextprotocol.io/specification/2025-11-25/server/tools) 明确非可信服务器的 annotations 不可直接信任。本轮仅核查公开文档与 PR，未独立运行项目。
+
+对 [[AxisAgent]] 的增量约束建议：
+
+- 能力声明、用户可配置权限目录和实际派发门禁一致；工具注册成功不代表用户已经能单独授权或撤销它。
+- 只读工具即使处于允许写入的总策略中，也应维持自身较窄合同；不能将 readOnlyHint 当作实际限制。
+- 明确允许的操作形式、后端种类和会话状态；不支持的类型拒绝或转入另一个明确授权的能力，不静默扩大该入口范围。
+- 对方言、函数副作用及数据库权限保留资格边界；局部语句分类不是所有数据库行为无副作用的证明。
+
+这些要求补充既有覆盖模型，新增的是“可发现、可配置、可执行”三处能力目录的一致性检查。
+
+参见：[[30 Intelligence/GitHub/Daily/2026-11-29|GitHub Trending — 2026-11-29]] · [[Professional Software Agent Surface]] · [[Agent Verification and Audit Plane]]
+<!-- trend-watch:2026-11-29-read-only-capability-catalog:end -->
