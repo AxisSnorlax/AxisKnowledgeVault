@@ -147,3 +147,20 @@ tags:
 
 参见：[[30 Intelligence/GitHub/Daily/2026-11-23|GitHub Trending — 2026-11-23]] · [[DotNet]] · [[Agent Verification and Audit Plane]]
 <!-- trend-watch:2026-11-23-native-release-followup:end -->
+
+<!-- trend-watch:2026-12-01-deployment-elevation-observation:begin -->
+## 2026-12-01：部署形态、提升权限与观测状态
+
+[FluentCleaner 26.12.02](https://github.com/builtbybel/FluentCleaner/releases/tag/26.12.02) 区分 Store 与 ZIP 的状态路径和启动方式，并修复提升权限时的文件选择。[Microsoft Pickers 文档](https://learn.microsoft.com/en-us/windows/windows-app-sdk/api/winrt/microsoft.windows.storage.pickers?view=windows-app-sdk-2.0) 确认新旧 API 的提升权限支持不同。本轮未运行该应用。
+
+对 [[AxisAgent]] 的增量资格建议：
+
+- 安装目录、可写数据目录和启动身份分别建模；更新后路径改变不应令重启或计划任务继续依赖失效的安装路径。
+- 按部署方式、普通／提升权限和实际 picker API 验证导入导出、配置持久化与重启；同一界面正常显示不证明这些路径都可用。
+- 数值与调用状态分开。[GetSpaceUsed 合同](https://learn.microsoft.com/en-us/windows/win32/api/emptyvc/nf-emptyvc-iemptyvolumecache-getspaceused) 区分未知大小、计算失败和取消；应保存权限条件、状态码与覆盖范围，不能将零、未知、失败或未探测统一解释为没有内容。
+- 原生后端提供能力不代表应用已获操作授权，也不证明实际效果已验证；扫描、选择、执行和结果读回继续分开。
+
+这些是研究验收条件，不是已完成的 Windows 兼容性测试。项目所述 Store 提交审核状态也不等于已上架。
+
+参见：[[30 Intelligence/GitHub/Daily/2026-12-01|GitHub Trending — 2026-12-01]] · [[DotNet]] · [[Agent Verification and Audit Plane]]
+<!-- trend-watch:2026-12-01-deployment-elevation-observation:end -->

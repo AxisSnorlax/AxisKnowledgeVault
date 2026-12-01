@@ -200,3 +200,20 @@ openai/codex-security 与 2026-10-08 的 Cloudflare security audit skill 形成�
 
 参见：[[30 Intelligence/GitHub/Daily/2026-11-28|GitHub Trending — 2026-11-28]] · [[Agent Memory and Knowledge Lifecycle]] · [[Deterministic Agent Runtime]]
 <!-- trend-watch:2026-11-28-retrieval-window-coverage:end -->
+
+<!-- trend-watch:2026-12-01-raw-byte-evidence:begin -->
+## 2026-12-01：原始字节与展示输出的证据关联
+
+[RTK v1.3.0](https://github.com/rtk-ai/rtk/releases/tag/v1.3.0) 收录 Git blob 输出保真修复。[报告 #4823](https://github.com/rtk-ai/rtk/issues/4823) 展示旧路径在相同内容采用不同对象写法时，可能追加换行并改写非 UTF-8 字节。这是上游报告与发行说明，本轮没有独立复现。
+
+对 [[AxisAgent]] 的增量证据合同建议：
+
+- 按实际对象类型与消费者要求选择原始字节或可转换文本路径，不能仅按参数形状猜测内容类型。
+- 原始证据保留对象身份、字节长度、摘要、输出流与退出状态；摘要计算在有损解码、换行正规化和展示格式化之前完成。
+- 展示结果关联原始证据及转换版本，标记编码、替换、裁剪和摘要等处理；供模型阅读的精简输出不覆盖可用于校验的原件。
+- 字节相等、文本等价和业务正确分别判定；需要精确文件内容的验证必须回到原始字节，不能从“可读且相似”推导通过。
+
+这补充现有 evidenceDigest 与覆盖模型，具体保留范围仍遵守数据权限和保密要求，不要求无差别记录所有输出。
+
+参见：[[30 Intelligence/GitHub/Daily/2026-12-01|GitHub Trending — 2026-12-01]] · [[Professional Software Agent Surface]] · [[Deterministic Agent Runtime]]
+<!-- trend-watch:2026-12-01-raw-byte-evidence:end -->
