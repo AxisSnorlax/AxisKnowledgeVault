@@ -320,3 +320,20 @@ Microsoft 的 Windows AI 文档已经形成 C#/.NET 本地模型调用路径，�
 
 参见：[[30 Intelligence/GitHub/Daily/2026-11-20|GitHub Trending — 2026-11-20]] · [[AxisAgent]] · [[Agent Verification and Audit Plane]]
 <!-- trend-watch:2026-11-20-concurrent-device-allocation:end -->
+
+<!-- trend-watch:2026-12-02-capability-maturity-compatibility:begin -->
+## 2026-12-02：能力成熟度与运行环境兼容范围
+
+[OpenVINO 2026.5.0](https://github.com/openvinotoolkit/openvino/releases/tag/2026.5.0) 将新增能力按预览状态和设备范围区分，同时列出已生效的宿主支持变更及未来计划。本轮没有安装或进行性能、精度验证。
+
+对 [[AxisAIManager]] 的增量建议：
+
+- 在 Engine／Model／Device 之外，为具体能力记录导入或导出路径、模型架构、量化／模态、组件版本及 stable／preview 状态；文件格式名称不单独代表支持资格。
+- 将“能加载”“所需模态可用”“目标设备可执行”“质量与性能已验收”分开；预览能力和 CPU／GPU 支持不自动扩展到 NPU。
+- 更新前分别核对宿主版本、准备工具和推理组件依赖；应用壳可启动不代表外部引擎仍可部署。
+- 兼容记录标明变更生效版本，分开处理已移除、已弃用和未来默认值计划；不提前把计划当作当前行为。
+
+这些补充既有就绪与测量合同，不构成迁移决定，也不替换当前 llama.cpp 主路径。
+
+参见：[[30 Intelligence/GitHub/Daily/2026-12-02|GitHub Trending — 2026-12-02]] · [[Agent Verification and Audit Plane]] · [[AxisAgent]]
+<!-- trend-watch:2026-12-02-capability-maturity-compatibility:end -->

@@ -81,3 +81,20 @@ tags:
 
 参见：[[30 Intelligence/GitHub/Daily/2026-11-24|GitHub Trending — 2026-11-24]] · [[DotNet]] · [[Agent Verification and Audit Plane]]
 <!-- trend-watch:2026-11-24-binding-feedback-automation:end -->
+
+<!-- trend-watch:2026-12-02-completion-focus-reentrancy:begin -->
+## 2026-12-02：任务完成重入与焦点输入连续性
+
+[Avalonia 12.2.1](https://github.com/AvaloniaUI/Avalonia/releases/tag/12.2.1) 收录 [#23002](https://github.com/AvaloniaUI/Avalonia/pull/23002) 的 dispatcher 锁外任务完成，以及 [#23014](https://github.com/AvaloniaUI/Avalonia/pull/23014) 的嵌套焦点／IME 修复。本轮仅核查官方说明，未运行或修改 .NET 项目。
+
+对 [[AxisAgent]] 桌面端的增量验收建议：
+
+- 将内部状态提交与可能触发外部续体、回调的完成通知分开考虑；成功和异常完成都覆盖同步重绘或重新派发带来的重入。
+- 焦点处理程序引起新的焦点变化后，旧转换不能再以过期目标覆盖当前输入法连接或发出不符合当前状态的通知。
+- 自动补全选择后实际继续输入，分别观察焦点属性、IME 客户端、软件键盘和最终文本；仅看光标或画面不足以证明输入连续。
+- 桌面原生与浏览器 DOM 的焦点后端分别验证，不把一端成功自动推导为另一端通过。
+
+上述场景扩展既有事件时序与自动化资格范围，不代表框架性能比较结果，也不改变当前 UI 技术路线。
+
+参见：[[30 Intelligence/GitHub/Daily/2026-12-02|GitHub Trending — 2026-12-02]] · [[DotNet]] · [[Agent Verification and Audit Plane]]
+<!-- trend-watch:2026-12-02-completion-focus-reentrancy:end -->
