@@ -217,3 +217,20 @@ openai/codex-security 与 2026-10-08 的 Cloudflare security audit skill 形成�
 
 参见：[[30 Intelligence/GitHub/Daily/2026-12-01|GitHub Trending — 2026-12-01]] · [[Professional Software Agent Surface]] · [[Deterministic Agent Runtime]]
 <!-- trend-watch:2026-12-01-raw-byte-evidence:end -->
+
+<!-- trend-watch:2026-12-03-historical-evidence-revision:begin -->
+## 2026-12-03：历史截止日期与证据修订身份
+
+[last30days v4.9.0](https://github.com/mvanhorn/last30days-skill/releases/tag/v4.9.0) 收录的 [#1744](https://github.com/mvanhorn/last30days-skill/pull/1744) 修复历史卡片引用截止日之后发布内容的问题，并处理截止日后编辑的评论和现时统计值。本轮只核查公开说明，未运行采集器。
+
+对 [[AxisAgent]] 的增量证据合同建议：
+
+- 分别记录事件时间、发布时间、修订／编辑时间、采集时间和报告 cutoff，保留时区与时间精度；卡片展示日期不能覆盖实际证据时间。
+- 历史查询使用截止日期前可归属的证据版本。只有当前修订而无法还原历史内容时，记录缺口或明确标为现时信息，不用原始创建日期掩盖后来修改。
+- 当前开放数量、当前 README 与历史发行／合并记录分别展示，避免把现时统计解释成历史快照。
+- 分页和端点失败继续保留覆盖限制；本次未取得历史证据不等于当时没有事件，也不授权用今天的数据回填。
+
+这补充时间窗口覆盖与 sourceRevision 模型：条目落在窗口内、采集范围完整、内容版本属于该时间点，是三个独立条件。
+
+参见：[[30 Intelligence/GitHub/Daily/2026-12-03|GitHub Trending — 2026-12-03]] · [[Agent Memory and Knowledge Lifecycle]] · [[Professional Software Agent Surface]]
+<!-- trend-watch:2026-12-03-historical-evidence-revision:end -->

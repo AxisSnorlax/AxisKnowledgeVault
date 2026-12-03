@@ -2,7 +2,7 @@
 type: research
 status: active
 topic: professional-software-agent-surface
-updated: 2026-11-25
+updated: 2026-12-03
 tags:
   - agent
   - mcp
@@ -365,3 +365,20 @@ Axis 的设计建议：
 
 参见：[[30 Intelligence/GitHub/Daily/2026-11-25|GitHub Trending — 2026-11-25]] · [[Agent Verification and Audit Plane]] · [[Deterministic Agent Runtime]]
 <!-- trend-watch:2026-11-25-preview-semantic-coverage:end -->
+
+<!-- trend-watch:2026-12-03-structured-import-roundtrip:begin -->
+## 2026-12-03：手写表达式与结构化编辑的往返边界
+
+[DBX v0.6.77](https://github.com/t8y2/dbx/releases/tag/v0.6.77) 收录的 [#15448](https://github.com/t8y2/dbx/pull/15448) 仅把支持范围内的手写 WHERE 预填到空白规则区，保留已有规则和无法可靠转换的原文。本轮未独立复测。
+
+对 [[AxisAgent]] 与专业软件的增量合同建议：
+
+- 原始表达式、解析结果、编辑草稿和已提交模型分别保留；打开结构化界面或预填成功不自动改变权威状态。
+- 声明可转换的语法子集、方言和类型条件；无法保证往返时返回不支持及原因，保留原文，不猜测或悄悄改写。
+- 字面值保真、整句文本相等和领域结果等价分别验证；某个 SQLite 样例一致不能自动证明其他方言或隐式转换也等价。
+- 已有人工规则不被自动导入覆盖；提交前重新核对来源版本与当前草稿，读回仍关联实际执行结果。
+
+这补充已有预览覆盖和数值保真原则，将限制明确到“原文进入结构化编辑器”这一阶段；不扩大底层原始操作的权限。
+
+参见：[[30 Intelligence/GitHub/Daily/2026-12-03|GitHub Trending — 2026-12-03]] · [[Agent Verification and Audit Plane]] · [[Deterministic Agent Runtime]]
+<!-- trend-watch:2026-12-03-structured-import-roundtrip:end -->
