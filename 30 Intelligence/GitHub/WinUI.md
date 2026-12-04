@@ -164,3 +164,20 @@ tags:
 
 参见：[[30 Intelligence/GitHub/Daily/2026-12-01|GitHub Trending — 2026-12-01]] · [[DotNet]] · [[Agent Verification and Audit Plane]]
 <!-- trend-watch:2026-12-01-deployment-elevation-observation:end -->
+
+<!-- trend-watch:2026-12-04-package-write-view:begin -->
+## 2026-12-04：包内写入视图与外部效果验证
+
+[FluentCleaner 26.12.04](https://github.com/builtbybel/FluentCleaner/releases/tag/26.12.04) 报告 Store 版曾因私有注册表视图导致设置写入未产生预期系统效果；新版包修复仍在审核。[Microsoft flexible virtualization 文档](https://learn.microsoft.com/en-us/windows/msix/desktop/flexible-virtualization) 说明相关 HKCU／AppData 写入的可见性及卸载保留行为受虚拟化声明和系统版本影响。本轮未安装或复现该应用。
+
+对 [[AxisAgent]] 的增量资格建议：
+
+- 写入与读回同时关联包身份、部署方式、目标位置和实际观察视图；同一应用看到自己的写入，不自动证明包外消费者能看到。
+- 将实际目标系统或消费进程的观测纳入验收；配置保存成功、进程内读回成功和系统行为改变分别表示。
+- 清单能力、提升权限与资源可见性分别核对；不能仅为让结果可见就默认关闭全部虚拟化或扩大权限。
+- 保留已发布包版本、待审包版本与 ZIP 版本各自状态。今天作者报告旧 Store 包已上架，更新 12 月 1 日的观察，但不倒改当时记录，也不声称待审修复已经交付。
+
+这是对部署／提升权限合同的补充，不把该应用的个别故障推广为所有 MSIX 包的通用行为。
+
+参见：[[30 Intelligence/GitHub/Daily/2026-12-04|GitHub Trending — 2026-12-04]] · [[Agent Verification and Audit Plane]] · [[Professional Software Agent Surface]]
+<!-- trend-watch:2026-12-04-package-write-view:end -->

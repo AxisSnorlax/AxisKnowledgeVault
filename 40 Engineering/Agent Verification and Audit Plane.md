@@ -234,3 +234,20 @@ openai/codex-security 与 2026-10-08 的 Cloudflare security audit skill 形成�
 
 参见：[[30 Intelligence/GitHub/Daily/2026-12-03|GitHub Trending — 2026-12-03]] · [[Agent Memory and Knowledge Lifecycle]] · [[Professional Software Agent Surface]]
 <!-- trend-watch:2026-12-03-historical-evidence-revision:end -->
+
+<!-- trend-watch:2026-12-04-source-item-attribution:begin -->
+## 2026-12-04：同 URL 聚类与来源条目身份
+
+[last30days v4.9.0](https://github.com/mvanhorn/last30days-skill/releases/tag/v4.9.0) 收录的 [#1719](https://github.com/mvanhorn/last30days-skill/pull/1719) 修复同 URL 不同投稿融合后，摘要来自另一投稿、标题和指标却仍属主投稿的错配。本轮未独立复测。
+
+对 [[AxisAgent]] 的增量证据合同建议：
+
+- 分开记录候选目标 URL、来源平台、来源条目身份和证据版本；URL 相同只说明可以关联，不能证明内容或指标同源。
+- 标题、摘要、字幕、时间和指标保留字段级来源，形成可追溯的一组证据；不因另一条内容更长就静默替换主条目的证据。
+- 区分同一条目的重复采集补充与不同投稿的聚类；跨条目综合应显式列出来源，不能伪装成单条原始记录。
+- 验收覆盖不同到达顺序、主条目变更和后续 enrichment；排序改变不应使证据归属漂移。
+
+这补充 sourceRevision 与历史 cutoff 模型：时间版本正确之外，还需要证明展示字段属于所声称的来源条目。
+
+参见：[[30 Intelligence/GitHub/Daily/2026-12-04|GitHub Trending — 2026-12-04]] · [[Agent Memory and Knowledge Lifecycle]] · [[Professional Software Agent Surface]]
+<!-- trend-watch:2026-12-04-source-item-attribution:end -->
