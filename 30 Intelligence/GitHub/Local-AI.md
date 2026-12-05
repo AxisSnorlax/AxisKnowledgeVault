@@ -337,3 +337,20 @@ Microsoft 的 Windows AI 文档已经形成 C#/.NET 本地模型调用路径，�
 
 参见：[[30 Intelligence/GitHub/Daily/2026-12-02|GitHub Trending — 2026-12-02]] · [[Agent Verification and Audit Plane]] · [[AxisAgent]]
 <!-- trend-watch:2026-12-02-capability-maturity-compatibility:end -->
+
+<!-- trend-watch:2026-12-05-resource-refusal-tier:begin -->
+## 2026-12-05：预算拒绝来源与回收目标层级
+
+[Magnitude CLI 0.3.17](https://github.com/magnitudedev/magnitude/releases/tag/@magnitudedev/cli@0.3.17) 收录的[资源归属修复](https://github.com/magnitudedev/magnitude/commit/3c786e4a512c873051a5d3d813bb5454e574bea2) 将独显路径的主机分配／准入拒绝归为 HostStaging，并对实际拒绝的存储层回收，而非反复释放 GPU 专家槽位。[#194](https://github.com/magnitudedev/magnitude/issues/194) 提供 Windows 用户此前能加载但不能完成请求的反馈；本轮未独立复测，也未取得该用户针对新版本的成功确认。
+
+对 [[AxisAIManager]] 的增量设计建议：
+
+- 资源失败记录包含资源种类、设备／存储层身份、拒绝阶段、请求量、可用预算与测量时间；主机暂存、显存、KV 和权重缓存不能混成一个总内存数。
+- 回收或降级动作关联实际拒绝的资源层，并记录释放量是否进入同一准入账本；释放其他层的容量不视为本次恢复成功。
+- 区分模型评估、加载、请求准入和完整生成；某个 worker 成功不自动证明另一个请求路径使用相同预算。
+- 连续拒绝时保存诊断和重试关联，防止无效回收／重新增长循环；可用容量、吞吐、首 token 延迟及输出正确性仍需共同验收。
+
+这是对既有分层驻留、并发设备分配和测量来源的补充，不构成引擎替换或性能优越性结论。
+
+参见：[[30 Intelligence/GitHub/Daily/2026-12-05|GitHub Trending — 2026-12-05]] · [[Agent Verification and Audit Plane]] · [[Deterministic Agent Runtime]]
+<!-- trend-watch:2026-12-05-resource-refusal-tier:end -->
