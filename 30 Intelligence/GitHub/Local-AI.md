@@ -354,3 +354,20 @@ Microsoft 的 Windows AI 文档已经形成 C#/.NET 本地模型调用路径，�
 
 参见：[[30 Intelligence/GitHub/Daily/2026-12-05|GitHub Trending — 2026-12-05]] · [[Agent Verification and Audit Plane]] · [[Deterministic Agent Runtime]]
 <!-- trend-watch:2026-12-05-resource-refusal-tier:end -->
+
+<!-- trend-watch:2026-12-06-artifact-management-ownership:begin -->
+## 2026-12-06：模型文件来源与清理管理权
+
+[Strata v0.2.28](https://github.com/Niko1221/Strata/releases/tag/v0.2.28) 说明用户已有模型可原地复用，删除版本只清理应用下载的文件，并将下载与 Verifying 阶段分开。本轮只核查发布记录，未运行该引擎。
+
+对 [[AxisAIManager]] 的增量设计建议：
+
+- 为制品记录来源、内容摘要、位置、管理归属与引用组件；发现文件、获得读取权、登记使用和拥有删除权是不同条件。
+- 区分应用管理的下载、用户提供的原件与可重建派生文件；清理范围由明确记录和当前引用决定，不因文件位于可访问目录就自动删除。
+- 下载完成、完整性校验、登记成功、组件激活与实际推理分别记录；中断或失败保留可恢复状态，不能把未验证文件当作就绪模型。
+- 应用、控制服务、引擎和模型附件分别绑定版本；替换某个组件时重新验证对应能力，不能只看应用版本号或沿用旧调优结果。
+
+以上是既有制品就绪和多模态组合合同的增量，不改变当前推理主路径，也不代表已核验上游清理实现。
+
+参见：[[30 Intelligence/GitHub/Daily/2026-12-06|GitHub Trending — 2026-12-06]] · [[AxisAgent]] · [[Agent Verification and Audit Plane]]
+<!-- trend-watch:2026-12-06-artifact-management-ownership:end -->

@@ -251,3 +251,20 @@ openai/codex-security 与 2026-10-08 的 Cloudflare security audit skill 形成�
 
 参见：[[30 Intelligence/GitHub/Daily/2026-12-04|GitHub Trending — 2026-12-04]] · [[Agent Memory and Knowledge Lifecycle]] · [[Professional Software Agent Surface]]
 <!-- trend-watch:2026-12-04-source-item-attribution:end -->
+
+<!-- trend-watch:2026-12-06-audit-read-pagination:begin -->
+## 2026-12-06：审计读取副作用与稳定分页边界
+
+[Infisical v0.167.23](https://github.com/Infisical/infisical/releases/tag/v0.167.23) 收录的 [#10182](https://github.com/Infisical/infisical/pull/10182) 为每次 MCP 审计读取记录查看事件，并返回查询时间范围，要求后续页复用结束时间。本轮未连接真实项目或独立复测。
+
+对 [[AxisAgent]] 的增量证据合同建议：
+
+- 不假定观察无副作用；区分业务事件、查询行为本身生成的事件与采集元数据，同时保留原始审计关联。
+- 同一次遍历固定项目、过滤条件、起止时间及排序规则，记录稳定事件 ID 和分页位置；不在每页重新采用移动的“现在”。
+- 固定上界不等于事务快照。迟到写入、同时间戳排序和删除仍应有明确一致性机制；不能仅凭最后一页为空宣称所有历史事件已完整覆盖。
+- 读取结果保留权限／类型／套餐拒绝和其他失败原因，不归类为无事件；日志不含 secret 值也不代表其元数据可以无条件扩散。
+
+这是对时间窗口、历史版本与覆盖模型的补充，不将该项目的 offset 方案推广为所有审计系统的完整快照保证。
+
+参见：[[30 Intelligence/GitHub/Daily/2026-12-06|GitHub Trending — 2026-12-06]] · [[Agent Capability Policy Enforcement]] · [[Deterministic Agent Runtime]]
+<!-- trend-watch:2026-12-06-audit-read-pagination:end -->
